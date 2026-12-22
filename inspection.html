@@ -24,7 +24,7 @@
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            padding: 20px;
+            padding: 10px;
         }
 
         .container {
@@ -35,16 +35,36 @@
             border-radius: 12px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
             overflow: hidden;
-            padding: 30px;
+            padding: 16px;
         }
 
         h1 {
             color: var(--gold);
-            font-size: 2rem;
+            font-size: 1.35rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             margin-bottom: 10px;
             text-align: center;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 640px) {
+            body { padding: 20px; }
+            .container { padding: 30px; }
+            h1 { font-size: 2rem; letter-spacing: 2px; }
+        }
+
+        @media (max-width: 639px) {
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px 10px; }
+            .checkbox-item input[type="checkbox"] {
+                width: 24px;
+                height: 24px;
+            }
+            .checkbox-item input[type="checkbox"]::before {
+                width: 12px;
+                height: 12px;
+            }
         }
 
         /* Custom Gold Checkbox Styling */
@@ -116,14 +136,14 @@
 <div class="container">
     <header class="text-center border-b-2 border-amber-500 pb-5 mb-8">
         <h1>Rapport d’inspection du logement</h1>
-        <div class="flex justify-center items-center gap-4 flex-wrap mt-4 text-lg">
-            <label for="address" class="text-amber-400 font-semibold">Adresse du logement :</label>
-            <input type="text" id="address" placeholder="Ex: 123 Rue Principale, Apt 4" class="bg-zinc-800 border border-amber-600 rounded px-3 py-2 text-zinc-100 w-80 focus:border-amber-400 outline-none">
-            <button id="search-modal-btn" class="bg-zinc-800 hover:bg-zinc-700 text-amber-400 border border-amber-600 font-semibold px-4 py-2 rounded transition-colors text-sm flex items-center gap-2">
+        <div class="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-4 mt-4 text-base sm:text-lg">
+            <label for="address" class="text-amber-400 font-semibold text-left sm:text-center">Adresse du logement :</label>
+            <input type="text" id="address" placeholder="Ex: 123 Rue Principale, Apt 4" class="bg-zinc-800 border border-amber-600 rounded px-3 py-2.5 sm:py-2 text-zinc-100 w-full sm:w-80 focus:border-amber-400 outline-none text-base">
+            <button id="search-modal-btn" class="bg-zinc-800 hover:bg-zinc-700 text-amber-400 border border-amber-600 font-semibold px-4 py-2.5 sm:py-2 rounded transition-colors text-sm flex items-center justify-center gap-2 w-full sm:w-auto">
                 📂 Autre dossier
             </button>
         </div>
-        <div class="flex justify-center gap-10 mt-6 bg-amber-500/5 p-4 rounded-lg border border-dashed border-amber-600">
+        <div class="flex flex-col sm:flex-row justify-center items-start sm:items-center gap-4 sm:gap-10 mt-5 sm:mt-6 bg-amber-500/5 p-3 sm:p-4 rounded-lg border border-dashed border-amber-600">
             <label class="checkbox-item flex items-center gap-2 cursor-pointer font-semibold text-amber-200">
                 <input type="checkbox" name="inspection_type" value="arrivee"> Inspection à l’arrivée du résident
             </label>
@@ -134,133 +154,264 @@
     </header>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-        <!-- Entrée / Passage -->
-        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors">
-            <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Entrée/passage</h3>
-            <div class="flex flex-col gap-3">
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Plâtre"> Plâtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Gicleurs"> Gicleurs</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Luminaire"> Luminaire</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Ventilation"> Ventilation</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Détecteur de fumée"> Détecteur de fumée</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Avertisseur mini-Horn"> Avertisseur mini-Horn</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Porte et poignée"> Porte et poignée</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Portes persiennes"> Portes persiennes</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Plancher"> Plancher</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Peinture"> Peinture</label>
-            </div>
-            <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 my-4 text-lg font-semibold tracking-wide">Divers</h3>
-            <div class="flex flex-col gap-3">
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Tablettes et garde-robe"> Tablettes et garde-robe</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Module armoires"> Module armoires</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Laveuse/sécheuse"> Laveuse/sécheuse</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Entrée laveuse/sécheuse"> Entrée laveuse/sécheuse</label>
+        <!-- Entrée / Passage & Divers -->
+        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors flex flex-col justify-between">
+            <div>
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Entrée/passage</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Plâtre"> Plâtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Gicleurs"> Gicleurs</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Luminaire"> Luminaire</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Ventilation"> Ventilation</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Détecteur de fumée"> Détecteur de fumée</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Avertisseur mini-Horn"> Avertisseur mini-Horn</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Porte et poignée"> Porte et poignée</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Portes persiennes"> Portes persiennes</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Plancher"> Plancher</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="entree" data-item="Peinture"> Peinture</label>
+                </div>
+                <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="entree">
+                    <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Entrée/passage) :</label>
+                    <textarea data-room-comment="entree" placeholder="Notes pour l'entrée/passage..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                    <div class="flex items-center justify-between gap-2 mt-2">
+                        <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                            📷 Ajouter photo(s)
+                            <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="entree">
+                        </label>
+                        <span class="text-[11px] text-zinc-400" id="photo-count-entree">0 photo</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-entree"></div>
+                </div>
+
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 my-4 text-lg font-semibold tracking-wide">Divers</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Tablettes et garde-robe"> Tablettes et garde-robe</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Module armoires"> Module armoires</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Laveuse/sécheuse"> Laveuse/sécheuse</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="divers" data-item="Entrée laveuse/sécheuse"> Entrée laveuse/sécheuse</label>
+                </div>
+                <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="divers">
+                    <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Divers) :</label>
+                    <textarea data-room-comment="divers" placeholder="Notes pour divers..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                    <div class="flex items-center justify-between gap-2 mt-2">
+                        <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                            📷 Ajouter photo(s)
+                            <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="divers">
+                        </label>
+                        <span class="text-[11px] text-zinc-400" id="photo-count-divers">0 photo</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-divers"></div>
+                </div>
             </div>
         </div>
 
         <!-- Salle de bain -->
-        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors">
-            <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Salle de bain</h3>
-            <div class="flex flex-col gap-3">
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Plâtre"> Plâtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Gicleurs"> Gicleurs</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Luminaire"> Luminaire</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Ventilation"> Ventilation</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Pharmacie/miroir"> Pharmacie/miroir</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Vanité"> Vanité</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Tuiles céramiques murales"> Tuiles céramiques murales</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Robinetterie/lavabo/support de douche"> Robinetterie/lavabo/support de douche</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Barres de sécurité (2)"> Barres de sécurité (2)</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Barres à serviette et pôle"> Barres à serviette et pôle</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Tirette d’appel d’urgence"> Tirette d’appel d’urgence</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Porte et poignée"> Porte et poignée</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Toilette et bain"> Toilette et bain</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Douche"> Douche</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Plancher céramique"> Plancher céramique</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Mitigeurs à 43 degrés"> Mitigeurs à 43 degrés</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Peinture"> Peinture</label>
+        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors flex flex-col justify-between">
+            <div>
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Salle de bain</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Plâtre"> Plâtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Gicleurs"> Gicleurs</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Luminaire"> Luminaire</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Ventilation"> Ventilation</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Pharmacie/miroir"> Pharmacie/miroir</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Vanité"> Vanité</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Tuiles céramiques murales"> Tuiles céramiques murales</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Robinetterie/lavabo/support de douche"> Robinetterie/lavabo/support de douche</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Barres de sécurité (2)"> Barres de sécurité (2)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Barres à serviette et pôle"> Barres à serviette et pôle</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Tirette d’appel d’urgence"> Tirette d’appel d’urgence</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Porte et poignée"> Porte et poignée</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Toilette et bain"> Toilette et bain</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Douche"> Douche</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Plancher céramique"> Plancher céramique</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Mitigeurs à 43 degrés"> Mitigeurs à 43 degrés</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="sdb" data-item="Peinture"> Peinture</label>
+                </div>
+            </div>
+            <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="sdb">
+                <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Salle de bain) :</label>
+                <textarea data-room-comment="sdb" placeholder="Notes pour la salle de bain..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                    <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                        📷 Ajouter photo(s)
+                        <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="sdb">
+                    </label>
+                    <span class="text-[11px] text-zinc-400" id="photo-count-sdb">0 photo</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-sdb"></div>
             </div>
         </div>
 
         <!-- Cuisine -->
-        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors">
-            <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Cuisine</h3>
-            <div class="flex flex-col gap-3">
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Plâtre"> Plâtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Gicleurs"> Gicleurs</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Luminaire"> Luminaire</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Hotte/ventilateur"> Hotte/ventilateur</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Armoires"> Armoires</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Comptoir"> Comptoir</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Robinetterie/évier"> Robinetterie/évier</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Entrée lave-vaisselle"> Entrée lave-vaisselle</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Module de remplacement du lave-vaisselle"> Module remplacement lave-vaisselle</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Plancher céramique"> Plancher céramique</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Cuisinière"> Cuisinière</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Réfrigérateur"> Réfrigérateur</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Peinture"> Peinture</label>
+        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors flex flex-col justify-between">
+            <div>
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Cuisine</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Plâtre"> Plâtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Gicleurs"> Gicleurs</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Luminaire"> Luminaire</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Hotte/ventilateur"> Hotte/ventilateur</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Armoires"> Armoires</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Comptoir"> Comptoir</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Robinetterie/évier"> Robinetterie/évier</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Entrée lave-vaisselle"> Entrée lave-vaisselle</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Module de remplacement du lave-vaisselle"> Module remplacement lave-vaisselle</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Plancher céramique"> Plancher céramique</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Cuisinière"> Cuisinière</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Réfrigérateur"> Réfrigérateur</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="cuisine" data-item="Peinture"> Peinture</label>
+                </div>
+            </div>
+            <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="cuisine">
+                <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Cuisine) :</label>
+                <textarea data-room-comment="cuisine" placeholder="Notes pour la cuisine..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                    <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                        📷 Ajouter photo(s)
+                        <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="cuisine">
+                    </label>
+                    <span class="text-[11px] text-zinc-400" id="photo-count-cuisine">0 photo</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-cuisine"></div>
             </div>
         </div>
 
         <!-- Chambre 1 -->
-        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors">
-            <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Chambre 1</h3>
-            <div class="flex flex-col gap-3">
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Plâtre"> Plâtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Gicleurs"> Gicleurs</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Luminaire"> Luminaire</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Ventilation"> Ventilation</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Fenêtre"> Fenêtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Porte-fenêtre"> Porte-fenêtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Tirette d’appel d’urgence"> Tirette d’appel d’urgence</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Porte et poignée"> Porte et poignée</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Prise téléphonique et câble télévision"> Prise téléphonique et câble TV</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Plancher"> Plancher</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Peinture"> Peinture</label>
+        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors flex flex-col justify-between">
+            <div>
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Chambre 1</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Plâtre"> Plâtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Gicleurs"> Gicleurs</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Luminaire"> Luminaire</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Ventilation"> Ventilation</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Fenêtre"> Fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Porte-fenêtre"> Porte-fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Tirette d’appel d’urgence"> Tirette d’appel d’urgence</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Porte et poignée"> Porte et poignée</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Prise téléphonique et câble télévision"> Prise téléphonique et câble TV</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Plancher"> Plancher</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre1" data-item="Peinture"> Peinture</label>
+                </div>
+            </div>
+            <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="chambre1">
+                <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Chambre 1) :</label>
+                <textarea data-room-comment="chambre1" placeholder="Notes pour la chambre 1..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                    <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                        📷 Ajouter photo(s)
+                        <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="chambre1">
+                    </label>
+                    <span class="text-[11px] text-zinc-400" id="photo-count-chambre1">0 photo</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-chambre1"></div>
             </div>
         </div>
 
         <!-- Chambre 2 -->
-        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors">
-            <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Chambre 2</h3>
-            <div class="flex flex-col gap-3">
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Plâtre"> Plâtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Gicleurs"> Gicleurs</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Luminaire"> Luminaire</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Ventilation"> Ventilation</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Fenêtre"> Fenêtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Porte-fenêtre"> Porte-fenêtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Tirette d’appel d’urgence"> Tirette d’appel d’urgence</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Porte et poignée"> Porte et poignée</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Prise téléphonique et câble télévision"> Prise téléphonique et câble TV</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Plancher"> Plancher</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Peinture"> Peinture</label>
+        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors flex flex-col justify-between">
+            <div>
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Chambre 2</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Plâtre"> Plâtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Gicleurs"> Gicleurs</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Luminaire"> Luminaire</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Ventilation"> Ventilation</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Fenêtre"> Fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Porte-fenêtre"> Porte-fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Tirette d’appel d’urgence"> Tirette d’appel d’urgence</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Porte et poignée"> Porte et poignée</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Prise téléphonique et câble télévision"> Prise téléphonique et câble TV</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Plancher"> Plancher</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre2" data-item="Peinture"> Peinture</label>
+                </div>
+            </div>
+            <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="chambre2">
+                <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Chambre 2) :</label>
+                <textarea data-room-comment="chambre2" placeholder="Notes pour la chambre 2..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                    <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                        📷 Ajouter photo(s)
+                        <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="chambre2">
+                    </label>
+                    <span class="text-[11px] text-zinc-400" id="photo-count-chambre2">0 photo</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-chambre2"></div>
+            </div>
+        </div>
+
+        <!-- Chambre 3 -->
+        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors flex flex-col justify-between">
+            <div>
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Chambre 3</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Plâtre"> Plâtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Gicleurs"> Gicleurs</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Luminaire"> Luminaire</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Ventilation"> Ventilation</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Fenêtre"> Fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Porte-fenêtre"> Porte-fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Tirette d’appel d’urgence"> Tirette d’appel d’urgence</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Porte et poignée"> Porte et poignée</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Prise téléphonique et câble télévision"> Prise téléphonique et câble TV</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Plancher"> Plancher</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="chambre3" data-item="Peinture"> Peinture</label>
+                </div>
+            </div>
+            <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="chambre3">
+                <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Chambre 3) :</label>
+                <textarea data-room-comment="chambre3" placeholder="Notes pour la chambre 3..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                    <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                        📷 Ajouter photo(s)
+                        <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="chambre3">
+                    </label>
+                    <span class="text-[11px] text-zinc-400" id="photo-count-chambre3">0 photo</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-chambre3"></div>
             </div>
         </div>
 
         <!-- Salon -->
-        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors">
-            <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Salon</h3>
-            <div class="flex flex-col gap-3">
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Plâtre"> Plâtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Gicleurs"> Gicleurs</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Luminaire"> Luminaire</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Ventilation"> Ventilation</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Fenêtre"> Fenêtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Porte-fenêtre"> Porte-fenêtre</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Prise téléphonique et câble télévision"> Prise téléphonique et câble TV</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Plancher"> Plancher</label>
-                <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Peinture"> Peinture</label>
+        <div class="bg-white/[0.02] border border-zinc-800 rounded-lg p-5 hover:border-amber-600 transition-colors flex flex-col justify-between">
+            <div>
+                <h3 class="text-amber-400 border-b border-amber-600/50 pb-2 mb-4 text-lg font-semibold tracking-wide">Salon</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Plâtre"> Plâtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Gicleurs"> Gicleurs</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Luminaire"> Luminaire</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Ventilation"> Ventilation</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Fenêtre"> Fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Porte-fenêtre"> Porte-fenêtre</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Chauffage et plinthe électrique"> Chauffage et plinthe électrique</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Prise(s) électrique(s)"> Prise(s) électrique(s)</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Prise téléphonique et câble télévision"> Prise téléphonique et câble TV</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Plancher"> Plancher</label>
+                    <label class="checkbox-item flex items-center gap-3 cursor-pointer text-sm"><input type="checkbox" data-cat="salon" data-item="Peinture"> Peinture</label>
+                </div>
+            </div>
+            <div class="room-extras mt-4 pt-3 border-t border-zinc-800/80" data-room="salon">
+                <label class="text-xs text-amber-300 font-semibold block mb-1">Commentaire (Salon) :</label>
+                <textarea data-room-comment="salon" placeholder="Notes pour le salon..." class="w-full h-16 bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded p-2 text-xs text-zinc-100 outline-none resize-y"></textarea>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                    <label class="bg-zinc-800 hover:bg-amber-600 hover:text-zinc-950 text-amber-400 border border-amber-600/70 font-semibold px-2.5 py-1 rounded cursor-pointer transition-colors text-xs flex items-center gap-1">
+                        📷 Ajouter photo(s)
+                        <input type="file" accept="image/*" multiple class="hidden room-photo-input" data-room-photo="salon">
+                    </label>
+                    <span class="text-[11px] text-zinc-400" id="photo-count-salon">0 photo</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2" id="photo-preview-salon"></div>
             </div>
         </div>
     </div>
@@ -303,32 +454,16 @@
         </div>
     </div>
 
+    <!-- Commentaire général -->
     <div class="mb-8">
         <div class="flex flex-col gap-2">
-            <div class="flex justify-between items-center">
-                <label for="inspector-comments" class="text-amber-300 font-semibold text-lg">Commentaires de l’inspecteur :</label>
+            <div class="flex justify-between items-center flex-wrap gap-2">
+                <label for="inspector-comments" class="text-amber-300 font-semibold text-lg">Commentaires généraux de l’inspecteur :</label>
                 <button type="button" id="voice-dictation-btn" class="bg-zinc-800 hover:bg-zinc-700 text-amber-400 border border-amber-600 px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-2 transition-colors">
                     🎤 <span id="voice-btn-text">Activer la dictée vocale</span>
                 </button>
             </div>
-            <textarea id="inspector-comments" placeholder="Notes ou observations détaillées de l'inspecteur..." class="w-full h-56 bg-zinc-800 border border-amber-600 rounded-lg p-3 text-zinc-100 focus:border-amber-400 outline-none resize-y text-base"></textarea>
-        </div>
-    </div>
-
-    <!-- Photo Attachments Section -->
-    <div class="bg-black/30 border border-amber-600/50 rounded-lg p-6 mb-8">
-        <h3 class="text-amber-400 text-xl font-semibold mb-4 tracking-wide">Photos de l'inspection</h3>
-        <div class="flex flex-col gap-4">
-            <div class="flex items-center gap-4">
-                <label for="photo-upload" class="bg-amber-600 hover:bg-amber-500 text-zinc-950 font-bold px-4 py-2 rounded cursor-pointer transition-colors text-sm flex items-center gap-2">
-                    📷 Ajouter des photos
-                </label>
-                <input type="file" id="photo-upload" accept="image/*" multiple class="hidden">
-                <span id="photo-count" class="text-xs text-zinc-400">Aucune photo sélectionnée</span>
-            </div>
-            <div id="photo-preview-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-2">
-                <!-- Dynamic photo previews will appear here -->
-            </div>
+            <textarea id="inspector-comments" placeholder="Notes ou observations générales détaillées de l'inspecteur..." class="w-full h-56 bg-zinc-800 border border-amber-600 rounded-lg p-3 text-zinc-100 focus:border-amber-400 outline-none resize-y text-base"></textarea>
         </div>
     </div>
 
@@ -345,7 +480,7 @@
     </div>
 
     <div class="mt-8 text-center">
-        <button id="save-btn" class="bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-zinc-950 font-bold px-8 py-3 rounded-lg shadow-lg transition-all transform hover:scale-105 uppercase tracking-wider text-sm">
+        <button id="save-btn" class="w-full sm:w-auto bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-zinc-950 font-bold px-8 py-3.5 sm:py-3 rounded-lg shadow-lg transition-all sm:transform sm:hover:scale-105 uppercase tracking-wider text-sm">
             Sauvegarde
         </button>
         <div id="status-message" class="mt-3 text-sm font-medium"></div>
@@ -358,9 +493,9 @@
             <h3 class="text-amber-400 text-lg font-bold">Rechercher un dossier par adresse</h3>
             <button id="close-modal-btn" class="text-zinc-400 hover:text-amber-400 text-xl font-bold">&times;</button>
         </div>
-        <div class="flex gap-2 mb-4">
-            <input type="text" id="modal-search-input" placeholder="Entrez l'adresse..." class="flex-1 bg-zinc-800 border border-amber-600 rounded px-3 py-2 text-zinc-100 focus:border-amber-400 outline-none">
-            <button id="modal-search-btn" class="bg-amber-600 hover:bg-amber-500 text-zinc-950 font-bold px-4 py-2 rounded transition-colors">Rechercher</button>
+        <div class="flex flex-col sm:flex-row gap-2 mb-4">
+            <input type="text" id="modal-search-input" placeholder="Entrez l'adresse..." class="flex-1 bg-zinc-800 border border-amber-600 rounded px-3 py-2.5 sm:py-2 text-zinc-100 focus:border-amber-400 outline-none text-base">
+            <button id="modal-search-btn" class="bg-amber-600 hover:bg-amber-500 text-zinc-950 font-bold px-4 py-2.5 sm:py-2 rounded transition-colors w-full sm:w-auto">Rechercher</button>
         </div>
         <div id="modal-search-status" class="text-xs text-amber-300 mb-2"></div>
         <div id="modal-results-list" class="max-h-60 overflow-y-auto flex flex-col gap-2">
@@ -393,8 +528,12 @@
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
-    // State for photos
-    let attachedPhotos = [];
+    // List of room keys
+    const ROOM_KEYS = ['entree', 'divers', 'sdb', 'cuisine', 'chambre1', 'chambre2', 'chambre3', 'salon'];
+
+    // State for photos per room
+    let roomPhotos = {};
+    ROOM_KEYS.forEach(k => roomPhotos[k] = []);
 
     // Authenticate user safely before Firestore operations
     async function initAuth() {
@@ -410,7 +549,7 @@
     }
     initAuth();
 
-    // Voice Dictation (Speech Recognition API)
+    // Voice Dictation (Speech Recognition API) for general comments
     const voiceBtn = document.getElementById('voice-dictation-btn');
     const voiceBtnText = document.getElementById('voice-btn-text');
     const commentsTextarea = document.getElementById('inspector-comments');
@@ -425,17 +564,12 @@
         recognition.interimResults = true;
 
         recognition.onresult = (event) => {
-            let interimTranscript = '';
             let finalTranscript = '';
-
             for (let i = event.resultIndex; i < event.results.length; ++i) {
                 if (event.results[i].isFinal) {
                     finalTranscript += event.results[i][0].transcript;
-                } else {
-                    interimTranscript += event.results[i][0].transcript;
                 }
             }
-
             if (finalTranscript) {
                 commentsTextarea.value += (commentsTextarea.value ? ' ' : '') + finalTranscript;
             }
@@ -479,47 +613,97 @@
         try { recognition.stop(); } catch(e) {}
     }
 
-    // Photo Upload Handling
-    const photoUploadInput = document.getElementById('photo-upload');
-    const photoPreviewContainer = document.getElementById('photo-preview-container');
-    const photoCountSpan = document.getElementById('photo-count');
-
-    photoUploadInput.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files);
-        files.forEach(file => {
+    // Maximum image compression for Firestore (1 MB document limit)
+    function compressImageForFirestore(file, maxDimension = 800, quality = 0.45) {
+        return new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = (uploadEvent) => {
-                const base64Data = uploadEvent.target.result;
-                attachedPhotos.push({
-                    name: file.name,
-                    data: base64Data
-                });
-                renderPhotos();
+            reader.onerror = reject;
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onerror = reject;
+                img.onload = () => {
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxDimension) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        }
+                    } else {
+                        if (height > maxDimension) {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Try WebP first (better compression), fallback to JPEG if unsupported
+                    let compressedDataUrl = canvas.toDataURL('image/webp', quality);
+                    if (!compressedDataUrl.startsWith('data:image/webp')) {
+                        compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                    }
+
+                    resolve(compressedDataUrl);
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         });
-        photoUploadInput.value = ''; // reset input
+    }
+
+    // Room-level photo upload handling with max compression
+    document.querySelectorAll('.room-photo-input').forEach(input => {
+        input.addEventListener('change', async (e) => {
+            const roomKey = input.getAttribute('data-room-photo');
+            const files = Array.from(e.target.files);
+            for (const file of files) {
+                try {
+                    const compressedData = await compressImageForFirestore(file, 800, 0.45);
+                    roomPhotos[roomKey].push({
+                        name: file.name,
+                        data: compressedData
+                    });
+                } catch (err) {
+                    console.error("Erreur de compression d'image :", err);
+                }
+            }
+            renderRoomPhotos(roomKey);
+            input.value = ''; // reset input
+        });
     });
 
-    function renderPhotos() {
-        photoPreviewContainer.innerHTML = '';
-        photoCountSpan.textContent = `${attachedPhotos.length} photo(s) ajoutée(s)`;
+    function renderRoomPhotos(roomKey) {
+        const container = document.getElementById(`photo-preview-${roomKey}`);
+        const countSpan = document.getElementById(`photo-count-${roomKey}`);
+        if (!container || !countSpan) return;
 
-        attachedPhotos.forEach((photo, index) => {
+        const photos = roomPhotos[roomKey] || [];
+        container.innerHTML = '';
+        countSpan.textContent = `${photos.length} photo${photos.length > 1 ? 's' : ''}`;
+
+        photos.forEach((photo, index) => {
             const card = document.createElement('div');
-            card.className = "relative bg-zinc-800 border border-zinc-700 rounded-lg overflow-hidden group aspect-square flex items-center justify-center";
+            card.className = "relative bg-zinc-800 border border-zinc-700 rounded overflow-hidden aspect-square flex items-center justify-center";
             card.innerHTML = `
                 <img src="${photo.data}" alt="${photo.name}" class="w-full h-full object-cover">
-                <button type="button" class="absolute top-1 right-1 bg-black/70 hover:bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold transition-colors" data-index="${index}">&times;</button>
+                <button type="button" title="Retirer cette photo" class="absolute top-1 right-1 bg-black/75 hover:bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold transition-colors">&times;</button>
             `;
-
             card.querySelector('button').addEventListener('click', () => {
-                attachedPhotos.splice(index, 1);
-                renderPhotos();
+                roomPhotos[roomKey].splice(index, 1);
+                renderRoomPhotos(roomKey);
             });
-
-            photoPreviewContainer.appendChild(card);
+            container.appendChild(card);
         });
+    }
+
+    function renderAllRoomPhotos() {
+        ROOM_KEYS.forEach(k => renderRoomPhotos(k));
     }
 
     // Set default date to today if empty
@@ -552,6 +736,12 @@
                 checkboxes[cat][item] = cb.checked;
             });
 
+            const roomComments = {};
+            document.querySelectorAll('textarea[data-room-comment]').forEach(ta => {
+                const roomKey = ta.getAttribute('data-room-comment');
+                roomComments[roomKey] = ta.value;
+            });
+
             const comments = document.getElementById('inspector-comments').value;
             const signature = document.getElementById('signature').value;
             const date = document.getElementById('inspection-date').value;
@@ -560,14 +750,14 @@
                 address,
                 inspectionTypes,
                 checkboxes,
+                roomComments,
+                roomPhotos,
                 comments,
                 signature,
                 date,
-                photos: attachedPhotos,
                 updatedAt: new Date().toISOString()
             };
 
-            // Save to public collection path under 'inspection'
             const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inspection');
             await addDoc(colRef, reportData);
 
@@ -682,9 +872,19 @@
             }
         });
 
-        // Load attached photos
-        attachedPhotos = data.photos || [];
-        renderPhotos();
+        // Reset and populate room comments
+        const savedRoomComments = data.roomComments || {};
+        document.querySelectorAll('textarea[data-room-comment]').forEach(ta => {
+            const roomKey = ta.getAttribute('data-room-comment');
+            ta.value = savedRoomComments[roomKey] || '';
+        });
+
+        // Reset and populate room photos
+        const savedRoomPhotos = data.roomPhotos || {};
+        ROOM_KEYS.forEach(k => {
+            roomPhotos[k] = Array.isArray(savedRoomPhotos[k]) ? savedRoomPhotos[k] : [];
+        });
+        renderAllRoomPhotos();
 
         const statusDiv = document.getElementById('status-message');
         statusDiv.textContent = `Dossier pour "${data.address}" chargé avec succès !`;
